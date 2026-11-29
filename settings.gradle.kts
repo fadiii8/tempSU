@@ -1,4 +1,3 @@
-
 pluginManagement {
     repositories {
         google {
@@ -23,5 +22,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "tempSU"
 include(":app")
-0
-

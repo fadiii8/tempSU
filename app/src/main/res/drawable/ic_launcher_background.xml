@@ -13,20 +13,13 @@
                 android:startX="0"
                 android:startY="0"
                 android:type="linear">
-<<<<<<< HEAD
                 <item android:color="#FF070B14" android:offset="0.0" />
                 <item android:color="#FF0F1A2E" android:offset="0.55" />
                 <item android:color="#FF092230" android:offset="1.0" />
-=======
-                <item android:color="#0D1117" android:offset="0.0" />
-                <item android:color="#141B24" android:offset="0.6" />
-                <item android:color="#0F1F2E" android:offset="1.0" />
->>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
             </gradient>
         </aapt:attr>
     </path>
     <path
-<<<<<<< HEAD
         android:fillAlpha="0.22"
         android:pathData="M54,54m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0">
         <aapt:attr name="android:fillColor">
@@ -40,9 +33,4 @@
             </gradient>
         </aapt:attr>
     </path>
-=======
-        android:fillAlpha="0.08"
-        android:fillColor="#38BDF8"
-        android:pathData="M54,14 A40,40 0 1,1 53.99,14 Z" />
->>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
 </vector>

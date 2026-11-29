@@ -4,7 +4,6 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-<<<<<<< HEAD
     <!-- Outer Liquid Glass Shield -->
     <path
         android:fillColor="#26FFFFFF"
@@ -26,30 +25,4 @@
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="3.2" />
-=======
-    <!-- Outer geometric hex/shield frame -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M54,24 L78,34 V56 C78,70 67,80 54,85 C41,80 30,70 30,56 V34 Z"
-        android:strokeColor="#38BDF8"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="3.2" />
-    <!-- Inner subtle shield fill -->
-    <path
-        android:fillAlpha="0.14"
-        android:fillColor="#38BDF8"
-        android:pathData="M54,28 L74,36.5 V55.5 C74,67 65,75.5 54,80 C43,75.5 34,67 34,55.5 V36.5 Z" />
-    <!-- Superuser '#' stylized bars -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M48,43 L44.5,65 M63.5,43 L60,65 M41,49.5 L67,49.5 M39.5,58.5 L65.5,58.5"
-        android:strokeColor="#E2E8F0"
-        android:strokeLineCap="round"
-        android:strokeWidth="3.4" />
-    <!-- Ephemeral pulse dot -->
-    <path
-        android:fillColor="#2DD4BF"
-        android:pathData="M68,37.5 A3,3 0 1,1 67.99,37.5 Z" />
->>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
 </vector>

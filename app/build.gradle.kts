@@ -16,14 +16,9 @@ android {
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-<<<<<<< HEAD
 
         ndk {
             abiFilters += listOf("arm64-v8a")
-=======
-        vectorDrawables {
-            useSupportLibrary = true
->>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
         }
     }
 
@@ -37,12 +32,7 @@ android {
             )
         }
         debug {
-<<<<<<< HEAD
             isMinifyEnabled = false
-=======
-            applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
->>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
         }
     }
 
@@ -73,7 +63,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
-<<<<<<< HEAD
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
@@ -88,22 +77,4 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
-=======
-
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons.extended)
-
-    implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.datastore.preferences)
-    implementation(libs.kotlinx.coroutines.android)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.kotlinx.coroutines.test)
-
-    debugImplementation(libs.androidx.compose.ui.tooling)
->>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
 }
