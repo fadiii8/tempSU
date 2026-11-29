@@ -1,56 +1,75 @@
 package dev.whoisfadi.tempsu.data.repository
 
 import android.content.Context
-import dev.whoisfadi.tempsu.data.model.AppSettings
-import dev.whoisfadi.tempsu.data.model.ThemeMode
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import dev.whoisfadi.tempsu.settings.ThemeMode
+import dev.whoisfadi.tempsu.settings.UserPreferences
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import java.io.IOException
 
-class SettingsRepository(context: Context) {
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "tempsu_preferences")
 
-    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+class SettingsRepository(private val context: Context) {
 
-    private val _settings = MutableStateFlow(loadSettings())
-    val settings: StateFlow<AppSettings> = _settings.asStateFlow()
-
-    private fun loadSettings(): AppSettings {
-        val themeOrdinal = prefs.getInt(KEY_THEME_MODE, ThemeMode.DARK.ordinal)
-        val themeMode = ThemeMode.entries.getOrElse(themeOrdinal) { ThemeMode.DARK }
-        return AppSettings(
-            themeMode = themeMode,
-            dynamicColorEnabled = prefs.getBoolean(KEY_DYNAMIC_COLOR, true),
-            showDemoBanner = prefs.getBoolean(KEY_SHOW_DEMO_BANNER, true),
-            verboseDiagnostics = prefs.getBoolean(KEY_VERBOSE_DIAGNOSTICS, true)
-        )
+    private object Keys {
+        val THEME_MODE = stringPreferencesKey("theme_mode")
+        val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+        val ANIMATIONS_ENABLED = booleanPreferencesKey("animations_enabled")
+        val AUTO_CHECK_ON_LAUNCH = booleanPreferencesKey("auto_check_on_launch")
+        val VERBOSE_DIAGNOSTICS = booleanPreferencesKey("verbose_diagnostics")
+        val CONFIRM_BEFORE_END_SESSION = booleanPreferencesKey("confirm_before_end_session")
     }
 
-    fun setThemeMode(mode: ThemeMode) {
-        prefs.edit().putInt(KEY_THEME_MODE, mode.ordinal).apply()
-        _settings.update { it.copy(themeMode = mode) }
+    val preferences: Flow<UserPreferences> = context.dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                emit(androidx.datastore.preferences.core.emptyPreferences())
+            } else {
+                throw exception
+            }
+        }
+        .map { prefs ->
+            val themeName = prefs[Keys.THEME_MODE] ?: ThemeMode.DARK.name
+            val themeMode = runCatching { ThemeMode.valueOf(themeName) }
+                .getOrDefault(ThemeMode.DARK)
+            UserPreferences(
+                themeMode = themeMode,
+                dynamicColor = prefs[Keys.DYNAMIC_COLOR] ?: false,
+                animationsEnabled = prefs[Keys.ANIMATIONS_ENABLED] ?: true,
+                autoCheckOnLaunch = prefs[Keys.AUTO_CHECK_ON_LAUNCH] ?: true,
+                verboseDiagnostics = prefs[Keys.VERBOSE_DIAGNOSTICS] ?: false,
+                confirmBeforeEndSession = prefs[Keys.CONFIRM_BEFORE_END_SESSION] ?: true
+            )
+        }
+
+    suspend fun setThemeMode(mode: ThemeMode) {
+        context.dataStore.edit { it[Keys.THEME_MODE] = mode.name }
     }
 
-    fun setDynamicColorEnabled(enabled: Boolean) {
-        prefs.edit().putBoolean(KEY_DYNAMIC_COLOR, enabled).apply()
-        _settings.update { it.copy(dynamicColorEnabled = enabled) }
+    suspend fun setDynamicColor(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.DYNAMIC_COLOR] = enabled }
     }
 
-    fun setShowDemoBanner(show: Boolean) {
-        prefs.edit().putBoolean(KEY_SHOW_DEMO_BANNER, show).apply()
-        _settings.update { it.copy(showDemoBanner = show) }
+    suspend fun setAnimationsEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.ANIMATIONS_ENABLED] = enabled }
     }
 
-    fun setVerboseDiagnostics(verbose: Boolean) {
-        prefs.edit().putBoolean(KEY_VERBOSE_DIAGNOSTICS, verbose).apply()
-        _settings.update { it.copy(verboseDiagnostics = verbose) }
+    suspend fun setAutoCheckOnLaunch(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.AUTO_CHECK_ON_LAUNCH] = enabled }
     }
 
-    private companion object {
-        const val PREFS_NAME = "tempsu_prefs"
-        const val KEY_THEME_MODE = "theme_mode"
-        const val KEY_DYNAMIC_COLOR = "dynamic_color"
-        const val KEY_SHOW_DEMO_BANNER = "show_demo_banner"
-        const val KEY_VERBOSE_DIAGNOSTICS = "verbose_diagnostics"
+    suspend fun setVerboseDiagnostics(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.VERBOSE_DIAGNOSTICS] = enabled }
+    }
+
+    suspend fun setConfirmBeforeEndSession(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.CONFIRM_BEFORE_END_SESSION] = enabled }
     }
 }
