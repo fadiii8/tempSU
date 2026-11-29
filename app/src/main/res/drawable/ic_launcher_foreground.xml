@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Liquid Glass Shield -->
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M54,24 L78,33.5 V53 C78,68.5 67.6,80.4 54,84.5 C40.4,80.4 30,68.5 30,53 V33.5 Z"
+        android:strokeColor="#99E2F5FF"
+        android:strokeWidth="1.8" />
+    <!-- Inner Specular Highlight -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,36.5 L54,28.5 L74,36.5"
+        android:strokeColor="#66FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.2" />
+    <!-- Root Prompt '#' Symbol -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M45,48 H63 M44,57 H62 M50,43 L47,62 M59,43 L56,62"
+        android:strokeColor="#FF7DD3FC"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+</vector>
