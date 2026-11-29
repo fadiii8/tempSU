@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+<<<<<<< HEAD
     <style name="Theme.TempSU" parent="android:Theme.Material.NoActionBar" />
+=======
+    <style name="Theme.TempSU" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/tempsu_bg_dark</item>
+        <item name="android:navigationBarColor">@color/tempsu_bg_dark</item>
+        <item name="android:windowBackground">@color/tempsu_bg_dark</item>
+    </style>
+>>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
 </resources>

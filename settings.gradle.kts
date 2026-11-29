@@ -11,7 +11,10 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {

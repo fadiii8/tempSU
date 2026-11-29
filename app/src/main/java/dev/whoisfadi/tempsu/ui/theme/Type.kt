@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 val TempSuTypography = Typography(
+<<<<<<< HEAD
     displaySmall = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Bold,
@@ -15,6 +16,16 @@ val TempSuTypography = Typography(
         letterSpacing = (-0.5).sp
     ),
     headlineSmall = TextStyle(
+=======
+    headlineLarge = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Bold,
+        fontSize = 28.sp,
+        lineHeight = 34.sp,
+        letterSpacing = (-0.5).sp
+    ),
+    headlineMedium = TextStyle(
+>>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.SemiBold,
         fontSize = 22.sp,
@@ -29,9 +40,16 @@ val TempSuTypography = Typography(
     ),
     titleMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
+<<<<<<< HEAD
         fontWeight = FontWeight.Medium,
         fontSize = 15.sp,
         lineHeight = 20.sp
+=======
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 15.sp,
+        lineHeight = 20.sp,
+        letterSpacing = 0.1.sp
+>>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
     ),
     bodyLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
@@ -43,7 +61,17 @@ val TempSuTypography = Typography(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Normal,
         fontSize = 13.5.sp,
+<<<<<<< HEAD
         lineHeight = 20.sp
+=======
+        lineHeight = 19.sp
+    ),
+    bodySmall = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 16.sp
+>>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
     ),
     labelLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
@@ -56,7 +84,19 @@ val TempSuTypography = Typography(
         fontFamily = FontFamily.Monospace,
         fontWeight = FontWeight.Medium,
         fontSize = 11.5.sp,
+<<<<<<< HEAD
         lineHeight = 16.sp,
         letterSpacing = 0.3.sp
+=======
+        lineHeight = 15.sp,
+        letterSpacing = 0.3.sp
+    ),
+    labelSmall = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Medium,
+        fontSize = 10.5.sp,
+        lineHeight = 14.sp,
+        letterSpacing = 0.4.sp
+>>>>>>> 71bf46a1dc25c38d9e89c14e39e02f486b25cb8a
     )
 )
