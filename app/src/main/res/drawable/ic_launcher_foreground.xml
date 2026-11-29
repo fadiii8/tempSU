@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Shield outline -->
+    <path
+        android:fillColor="#0D3B32"
+        android:strokeColor="#2EE59D"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:pathData="M54,23 L78,33 V53 C78,68 67.5,79.5 54,85 C40.5,79.5 30,68 30,53 V33 Z" />
+    <!-- Terminal prompt '>_' -->
+    <path
+        android:strokeColor="#2EE59D"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M43,47 L51,54 L43,61" />
+    <path
+        android:strokeColor="#72F2BE"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M55,61 L65,61" />
+</vector>

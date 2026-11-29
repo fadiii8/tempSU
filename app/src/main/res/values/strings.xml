@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">tempSU</string>
+    <string name="demo_mode_badge">DEMO MODE</string>
+    <string name="demo_mode_notice">Demonstration Mode — No root backend connected. Privilege elevation is unavailable.</string>
+</resources>
